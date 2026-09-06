@@ -1,732 +1,439 @@
+/* =====================================================
+   ARRIE'S 21ST OKTOBERFEST — tokens
+   Wood:  #4a2f1c (dark) / #6b4423 (mid) / #8a5a2f (light)
+   Paper: #f3e6c9 (cream) / #e8d5aa (aged edge)
+   Blue:  #0d5a9e (Bavarian blue) / #063c6b (deep)
+   Gold:  #d9a441
+   Sky:   #2a4a6b night, #ded9c9 body bg
+===================================================== */
+
 * {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
+  box-sizing: border-box;
 }
 
 body {
-    background: #1c160f;
-
-    display: flex;
-    justify-content: center;
-
-    font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+  padding: 24px 12px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #3a5878 0%, #16222f 55%, #0c141c 100%);
+  display: flex;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
+.scene {
+  width: 100%;
+  max-width: 520px;
+}
 
-/* =====================
-   THE WHOLE POSTER
-===================== */
+/* =====================================================
+   POSTER SHELL
+===================================================== */
 
 .poster {
-    position: relative;
-
-    width: min(100vw, 900px);
-
-    aspect-ratio: 2 / 3;
-
-    background-image: url("oktoberfest-bg.png");
-    background-size: 100% 100%;
-    background-position: top center;
-    background-repeat: no-repeat;
-
-    overflow: hidden;
-
-    color: #17324d;
+  position: relative;
+  background: #241a10;
+  border-radius: 14px;
+  padding: 28px 22px 34px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 6px #3a2717,
+    inset 0 0 0 9px #55391f;
+  overflow: visible;
 }
 
-
-/* =====================
-   TITLE
-===================== */
-
-.title-overlay {
-    position: absolute;
-
-    top: 3.5%;
-    left: 15%;
-    width: 70%;
-
-    text-align: center;
-
-    color: #f9ead0;
+.poster::before {
+  /* subtle hop-vine texture down the left edge */
+  content: "🌿";
+  position: absolute;
+  left: -14px;
+  top: 40px;
+  font-size: 28px;
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.5));
 }
 
-.title-overlay p {
-    margin: 0;
+/* =====================================================
+   SIDE SIGNPOST (PROST / EAT / DRINK / CELEBRATE)
+===================================================== */
 
-    font-size: clamp(14px, 2.4vw, 24px);
-
-    font-weight: bold;
+.signpost {
+  position: absolute;
+  right: -14px;
+  top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
 }
 
-.title-overlay h1 {
-    margin: 0;
-
-    font-size: clamp(38px, 8vw, 78px);
-
-    line-height: 1;
-
-    color: #f6e8c7;
-
-    text-shadow:
-        2px 2px #075494,
-        4px 4px #052f50;
+.signpost-pole {
+  width: 6px;
+  height: 18px;
+  background: linear-gradient(#7a5330, #4a3018);
+  border-radius: 2px;
 }
 
-.title-overlay span {
-    font-size: clamp(8px, 1.4vw, 14px);
-
-    letter-spacing: 2px;
+.signpost-plank {
+  writing-mode: horizontal-tb;
+  background: linear-gradient(155deg, #7a5330, #5c3d21 60%, #4a3018);
+  color: #f3e6c9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  margin-top: 3px;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.5),
+    inset 0 0 0 1px rgba(0,0,0,.25);
+  white-space: nowrap;
+  transform: rotate(1.5deg);
 }
 
+.signpost-plank:nth-child(3) { transform: rotate(-1.5deg); }
+.signpost-plank:nth-child(4) { transform: rotate(1deg); }
+.signpost-plank:nth-child(5) { transform: rotate(-1deg); }
 
-/* =====================
-   INVITATION PANEL
-===================== */
-
-.invite-overlay {
-    position: absolute;
-
-    top: 23%;
-    left: 16%;
-    width: 68%;
-
-    text-align: center;
+@media (max-width: 480px) {
+  .signpost { display: none; }
 }
 
-.invite-overlay h2 {
-    margin: 0 0 2%;
+/* =====================================================
+   BEER GLASS DECORATION
+===================================================== */
 
-    font-size: clamp(26px, 5vw, 48px);
-
-    line-height: 1;
-
-    color: #075494;
+.beer {
+  position: absolute;
+  left: -16px;
+  top: 220px;
+  width: 46px;
+  height: 90px;
+  z-index: 3;
 }
 
-.invite-overlay > p {
-    margin: auto;
-
-    width: 85%;
-
-    font-size: clamp(8px, 1.5vw, 15px);
-
-    line-height: 1.4;
-
-    color: #50351e;
+.beer-glass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 74px;
+  background: linear-gradient(#f7c948, #e8ad1f);
+  border: 2px solid rgba(255,255,255,.5);
+  border-radius: 4px 4px 8px 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
 }
 
-.invite-overlay .joke {
-    margin-top: 2%;
+.beer-foam {
+  position: absolute;
+  top: -14px;
+  width: 100%;
+  height: 26px;
+  background: #fffaf0;
+  border-radius: 40% 40% 4px 4px;
+  box-shadow: inset 0 -3px 4px rgba(0,0,0,.06);
 }
 
+@media (max-width: 480px) {
+  .beer { display: none; }
+}
 
-/* =====================
-   DETAILS
-===================== */
+/* =====================================================
+   TOP WOODEN SIGN
+===================================================== */
+
+.wood-sign {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 22px 18px 20px;
+  max-width: 400px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      95deg,
+      #7a5330 0px, #7a5330 3px,
+      #6b4726 3px, #6b4726 6px
+    );
+  border-radius: 6px;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.5),
+    inset 0 0 0 3px #4a3018,
+    inset 0 0 18px rgba(0,0,0,.35);
+}
+
+.wood-sign::before,
+.wood-sign::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 3px;
+  height: 16px;
+  background: #caa15a;
+  border-radius: 1px;
+}
+.wood-sign::before { left: 34px; transform: rotate(-8deg); }
+.wood-sign::after   { right: 34px; transform: rotate(8deg); }
+
+.eyebrow {
+  margin: 0;
+  color: #f3e6c9;
+  font-size: clamp(13px, 2.4vw, 17px);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.wood-sign h1 {
+  margin: 2px 0 6px;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(44px, 11vw, 64px);
+  color: #f6ecd0;
+  text-shadow:
+    2px 2px 0 #0d5a9e,
+    4px 4px 0 #063c6b,
+    0 6px 14px rgba(0,0,0,.4);
+}
+
+.wheat-row {
+  font-size: 15px;
+  opacity: .9;
+}
+
+/* =====================================================
+   PAPER CARDS (invite + RSVP)
+===================================================== */
+
+.paper-card {
+  position: relative;
+  background: #f3e6c9;
+  background-image:
+    radial-gradient(rgba(150,110,50,.06) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border-radius: 4px;
+  padding: 26px 22px;
+  margin: 0 auto 20px;
+  max-width: 400px;
+  text-align: center;
+  color: #4a3018;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.35),
+    inset 0 0 0 1px rgba(120,90,50,.25);
+  clip-path: polygon(
+    0.5% 2%, 12% 0%, 30% 1%, 55% 0%, 78% 1%, 99% 0%,
+    100% 20%, 99% 45%, 100% 70%, 99% 98%,
+    75% 100%, 50% 99%, 25% 100%, 1% 99%,
+    0% 75%, 1% 50%, 0% 25%
+  );
+}
+
+.invite-card h2,
+.rsvp-card h2 {
+  margin: 0 0 10px;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(28px, 6vw, 40px);
+  color: #0d5a9e;
+}
+
+.pretzel-divider {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.joke {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #5c4023;
+}
+
+/* DETAILS GRID */
 
 .details {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 2%;
-
-    margin-top: 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(120,90,50,.3);
 }
 
 .details div {
-    text-align: center;
+  text-align: center;
 }
 
 .details .icon {
-    display: block;
-
-    margin-bottom: 3%;
-
-    font-size: clamp(10px, 1.8vw, 18px);
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
 }
 
 .details strong {
-    display: block;
-
-    font-size: clamp(7px, 1.3vw, 13px);
-
-    color: #54331b;
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: .5px;
+  color: #6b4423;
+  margin-bottom: 3px;
 }
 
 .details p {
-    margin: 4px 0 0;
-
-    font-size: clamp(7px, 1.2vw, 12px);
-
-    line-height: 1.2;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
+/* =====================================================
+   COUNTDOWN PLANK
+===================================================== */
 
-/* =====================
-   COUNTDOWN
-===================== */
-
-.countdown-overlay {
-    position: absolute;
-
-    top: 58%;
-    left: 20%;
-    width: 60%;
-
-    text-align: center;
-}
-
-.countdown-overlay h3 {
-    margin: 0 0 3%;
-
-    font-size: clamp(8px, 1.5vw, 15px);
-
-    color: #f1dab0;
-
-    letter-spacing: 1px;
+.countdown-plank {
+  max-width: 400px;
+  margin: 0 auto 20px;
+  padding: 16px 10px;
+  background:
+    repeating-linear-gradient(
+      95deg,
+      #6b4726 0px, #6b4726 3px,
+      #5c3d21 3px, #5c3d21 6px
+    );
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #4a3018,
+    0 8px 18px rgba(0,0,0,.4);
 }
 
 #countdown {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#countdown div {
-    text-align: center;
-
-    color: white;
+.unit {
+  text-align: center;
+  padding: 0 10px;
 }
 
-#countdown span {
-    display: block;
-
-    font-size: clamp(15px, 3vw, 30px);
-
-    font-weight: bold;
+.unit span {
+  display: block;
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0,0,0,.28);
+  border-radius: 4px;
+  padding: 2px 8px;
 }
 
-#countdown small {
-    font-size: clamp(5px, 0.8vw, 9px);
-
-    color: #f1dab0;
+.unit small {
+  display: block;
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  color: #e9d4a3;
 }
 
-
-/* =====================
-   RSVP
-===================== */
-
-.rsvp-overlay {
-    position: absolute;
-
-    top: 68%;
-    left: 18%;
-    width: 64%;
-
-    text-align: center;
+.sep {
+  color: #b08e56;
+  font-size: 20px;
 }
 
-.rsvp-overlay h2 {
-    margin: 0;
+/* =====================================================
+   RSVP FORM
+===================================================== */
 
-    font-size: clamp(22px, 4vw, 40px);
-
-    line-height: 1;
-
-    color: #075494;
-}
-
-.rsvp-overlay > p {
-    margin: 2% 0 4%;
-
-    font-size: clamp(7px, 1.2vw, 12px);
+.rsvp-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #5c4023;
 }
 
 form {
-    width: 100%;
+  text-align: left;
 }
 
-form > label:first-of-type {
-    display: block;
-
-    margin-bottom: 1%;
-
-    text-align: left;
-
-    font-size: clamp(7px, 1.2vw, 12px);
-
-    font-weight: bold;
-
-    color: #53341e;
+form > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3018;
 }
 
 input[type="text"] {
-    width: 100%;
-
-    padding: 2.5%;
-
-    border: 1px solid #a88b62;
-    border-radius: 6px;
-
-    background: rgba(255, 255, 255, 0.86);
-
-    font-family: Georgia, "Times New Roman", serif;
-
-    font-size: clamp(8px, 1.3vw, 13px);
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #b69b70;
+  border-radius: 6px;
+  background: rgba(255,255,255,.9);
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 14px;
 }
 
 .question {
-    margin: 3% 0 1%;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3018;
+}
 
-    text-align: left;
+.choice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
 
-    font-size: clamp(7px, 1.2vw, 12px);
-
-    font-weight: bold;
+@media (min-width: 420px) {
+  .choice-row { flex-direction: row; }
 }
 
 .choice {
-    display: block;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid #b69b70;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
 
-    margin: 1.5% 0;
-
-    padding: 2%;
-
-    text-align: left;
-
-    background: rgba(255, 255, 255, 0.72);
-
-    border: 1px solid #b69b70;
-    border-radius: 5px;
-
-    font-size: clamp(7px, 1.2vw, 12px);
-
-    cursor: pointer;
+.choice:has(input:checked) {
+  background: #dceaf7;
+  border-color: #0d5a9e;
 }
 
 .choice input {
-    margin-right: 2%;
+  accent-color: #0d5a9e;
 }
 
-
-/* =====================
-   RSVP BUTTON
-===================== */
-
-button {
-    width: 70%;
-
-    margin-top: 4%;
-
-    padding: 2.5%;
-
-    border: none;
-
-    border-radius: 40px;
-
-    background: linear-gradient(
-        #0873ba,
-        #06497d
-    );
-
-    color: white;
-
-    font-family: Georgia, "Times New Roman", serif;
-
-    font-size: clamp(9px, 1.5vw, 15px);
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow: 0 3px 0 #032f50;
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(#1272c4, #063c6b);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #032a49;
+  transition: transform .1s ease;
 }
 
-button:hover {
-    transform: translateY(-1px);
+button[type="submit"]:hover {
+  transform: translateY(-1px);
 }
 
-
-/* =====================================================
-   PHONE — LARGE SCROLLABLE POSTER
-===================================================== */
-
-@media (max-width: 700px) {
-
-    html,
-    body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
-
-        background: #1c160f;
-    }
-
-    body {
-        display: block;
-    }
-
-
-    /* ==========================================
-       POSTER
-
-       The image keeps its ORIGINAL 2:3 ratio,
-       but is intentionally wider than the phone.
-
-       That makes the artwork larger and the page
-       naturally scroll vertically.
-    ========================================== */
-
-    .poster {
-        position: relative;
-
-        width: 145vw;
-        max-width: none;
-
-        height: auto;
-        aspect-ratio: 2 / 3;
-
-        margin-left: 50%;
-        transform: translateX(-50%);
-
-        background-image: url("oktoberfest-bg.png");
-        background-size: 100% 100%;
-        background-position: top center;
-        background-repeat: no-repeat;
-
-        overflow: hidden;
-    }
-
-
-    /* ==========================================
-       TOP SIGN
-    ========================================== */
-
-    .title-overlay {
-        top: 5.4%;
-        left: 20%;
-        width: 60%;
-    }
-
-    .title-overlay p {
-        margin: 0;
-
-        font-size: 4vw;
-        line-height: 1;
-
-        font-weight: bold;
-    }
-
-    .title-overlay h1 {
-        margin: 1.2vw 0 0;
-
-        font-size: 12vw;
-        line-height: 0.95;
-    }
-
-    .title-overlay span {
-        display: block;
-
-        margin-top: 1.5vw;
-
-        font-size: 1.9vw;
-        line-height: 1;
-
-        letter-spacing: 0.35vw;
-
-        white-space: nowrap;
-    }
-
-
-    /* ==========================================
-       INVITATION
-    ========================================== */
-
-    .invite-overlay {
-        top: 27.7%;
-        left: 18%;
-        width: 64%;
-    }
-
-    .invite-overlay h2 {
-        margin: 0 0 1.8vw;
-
-        font-size: 7.8vw;
-        line-height: 1;
-
-        color: #075494;
-    }
-
-    .invite-overlay .intro {
-        width: 100%;
-
-        margin: 0;
-
-        font-size: 2.7vw;
-        line-height: 1.2;
-    }
-
-    .invite-overlay .joke {
-        width: 100%;
-
-        margin: 1.4vw 0 0;
-
-        font-size: 2.35vw;
-        line-height: 1.25;
-    }
-
-
-    /* ==========================================
-       EVENT DETAILS
-    ========================================== */
-
-    .details {
-        display: grid;
-
-        grid-template-columns: repeat(4, 1fr);
-
-        gap: 0;
-
-        width: 100%;
-
-        margin-top: 6.8vw;
-    }
-
-    .details div {
-        min-width: 0;
-
-        padding: 0 0.5vw;
-
-        text-align: center;
-    }
-
-    .details .icon {
-        display: block;
-
-        margin-bottom: 1vw;
-
-        font-size: 3.6vw;
-        line-height: 1;
-    }
-
-    .details strong {
-        display: block;
-
-        font-size: 2.25vw;
-        line-height: 1;
-
-        white-space: nowrap;
-    }
-
-    .details p {
-        margin: 1vw 0 0;
-
-        font-size: 2.25vw;
-        line-height: 1.2;
-    }
-
-
-    /* ==========================================
-       COUNTDOWN
-    ========================================== */
-
-    .countdown-overlay {
-        top: 59.6%;
-        left: 18%;
-        width: 64%;
-
-        text-align: center;
-    }
-
-    .countdown-overlay h3 {
-        margin: 0 0 1.5vw;
-
-        font-size: 2.8vw;
-        line-height: 1;
-
-        letter-spacing: 0.2vw;
-
-        color: #f3e0bb;
-
-        white-space: nowrap;
-    }
-
-    #countdown {
-        display: grid;
-
-        grid-template-columns: repeat(4, 1fr);
-
-        gap: 1.4vw;
-    }
-
-    #countdown div {
-        text-align: center;
-    }
-
-    #countdown span {
-        display: block;
-
-        font-size: 5.4vw;
-        line-height: 1;
-
-        font-weight: bold;
-
-        color: white;
-    }
-
-    #countdown small {
-        display: block;
-
-        margin-top: 0.7vw;
-
-        font-size: 1.4vw;
-        line-height: 1;
-
-        color: #f1dab0;
-    }
-
-
-    /* ==========================================
-       RSVP
-    ========================================== */
-
-    .rsvp-overlay {
-        top: 68.5%;
-        left: 18%;
-        width: 64%;
-
-        text-align: center;
-    }
-
-    .rsvp-overlay h2 {
-        margin: 0;
-
-        font-size: 7.8vw;
-        line-height: 1;
-
-        color: #075494;
-    }
-
-    .rsvp-overlay > p {
-        margin: 1.4vw 0 2.5vw;
-
-        font-size: 2.5vw;
-        line-height: 1.1;
-    }
-
-    form {
-        width: 100%;
-    }
-
-    form > label:first-of-type {
-        display: block;
-
-        margin: 0 0 0.8vw;
-
-        text-align: left;
-
-        font-size: 2.25vw;
-        line-height: 1;
-
-        font-weight: bold;
-    }
-
-
-    /* NAME */
-
-    input[type="text"] {
-        display: block;
-
-        width: 100%;
-        height: 8vw;
-
-        padding: 1.4vw 2vw;
-
-        border: 1px solid #a88b62;
-        border-radius: 1.4vw;
-
-        background: rgba(255, 255, 255, 0.86);
-
-        font-size: 2.5vw;
-    }
-
-
-    /* QUESTION */
-
-    .question {
-        margin: 2vw 0 1vw;
-
-        text-align: left;
-
-        font-size: 2.3vw;
-        line-height: 1;
-
-        font-weight: bold;
-    }
-
-
-    /* OPTIONS */
-
-    .choice {
-        display: flex;
-        align-items: center;
-
-        width: 100%;
-
-        margin: 0.85vw 0;
-
-        padding: 1.6vw 2vw;
-
-        text-align: left;
-
-        background: rgba(255, 255, 255, 0.72);
-
-        border: 1px solid #b69b70;
-        border-radius: 1.4vw;
-
-        font-size: 2.3vw;
-        line-height: 1.1;
-    }
-
-    .choice input {
-        flex-shrink: 0;
-
-        width: 3.8vw;
-        height: 3.8vw;
-
-        margin: 0 1.4vw 0 0;
-    }
-
-
-    /* ==========================================
-       BUTTON
-    ========================================== */
-
-    button {
-        width: 66%;
-
-        margin-top: 2vw;
-
-        padding: 2vw;
-
-        border-radius: 50px;
-
-        font-size: 2.8vw;
-        line-height: 1;
-
-        box-shadow: 0 0.6vw 0 #032f50;
-    }
+button[type="submit"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #032a49;
 }
