@@ -30,7 +30,8 @@ a:hover{color:#7fd0a8}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
 /* top bar */
-.top{border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:80px}
 .top .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-top:22px;padding-bottom:18px}
 .top .name{font-family:var(--serif);font-size:21px;white-space:nowrap;color:var(--text);text-decoration:none}
 .top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:26px}
