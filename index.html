@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armand Lourens</title>
+<meta name="description" content="Armand Lourens: BCom Economics & Informatics graduate from North-West University. Data engineering, SQL, Python and C#. Based in Pretoria.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%232ecc71'%3EAL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d; --surface:#151515; --surface-2:#1c1c1c; --line:#2a2a2a;
+  --text:#f2f2f2; --muted:#a3a3a3; --faint:#737373;
+  --accent:#2ecc71; --accent-soft:rgba(46,204,113,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;color:var(--text);letter-spacing:.5px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--text);text-decoration:none}
+
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:center}
+.hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--accent)}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;letter-spacing:.5px;margin:0 0 10px}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px;font-weight:700;letter-spacing:-.5px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b0b0b}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 8px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 28px}
+.about p{color:#d4d4d4;max-width:720px;margin:0 0 14px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 4px;font-size:17px}
+.meta{font-size:13px;color:var(--faint);margin:0 0 12px}
+.card ul{margin:0;padding-left:18px;color:#d4d4d4;font-size:14.5px}
+.card li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.mark{float:right;font-weight:700;color:var(--accent);font-size:14px}
+
+/* highlights */
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat .big{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skills h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);margin:0 0 10px}
+
+/* results table */
+.year{margin-bottom:26px}
+.year h3{font-size:15px;margin:0 0 8px;color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+td.m{text-align:right;width:70px;font-weight:600;font-variant-numeric:tabular-nums}
+tr.dist td.m{color:var(--accent)}
+.badge{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding:40px 0 60px;text-align:center;color:var(--faint);font-size:14px}
+.contact{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
+
+@media (max-width:760px){
+  nav ul{gap:14px}
+  nav ul li.hide-sm{display:none}
+  .hero{grid-template-columns:1fr;text-align:center;padding:48px 0 40px;gap:24px}
+  .hero img{margin:0 auto;width:150px;height:150px}
+  .lead{margin-left:auto;margin-right:auto}
+  .btns{justify-content:center}
+  h1{font-size:34px}
+  .grid,.skills{grid-template-columns:1fr}
+  .highlights{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">A<span>L</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <header class="hero">
+    <img src="photo.jpg" alt="Armand Lourens">
+    <div>
+      <p class="eyebrow">// graduate · data engineering</p>
+      <h1>Armand Lourens</h1>
+      <p class="lead">BCom Economics &amp; Informatics graduate from North-West University. I build and query databases with SQL, Python and C#, and I'm working towards my Databricks certification.</p>
+      <div class="btns">
+        <a class="btn primary" href="Armand_Lourens_CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/armand-lourens-7862713a4/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:armand.lourens7@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>I completed my BCom in Economic Sciences with Economics and Informatics at North-West University in November 2026. Most of my strongest work at university was in databases: I led the teams that designed an Oracle data warehouse and an 18-table SQL Server database, and built a C# application on SQL Server.</p>
+    <p>Studying economics and IT together means I think about what the data is for, not only how to move it. I'm based in Pretoria and looking for a graduate role in data engineering, data analysis or software development, starting January 2027.</p>
+  </section>
+
+  <section id="highlights">
+    <h2>Highlights</h2>
+    <p class="sub">Recognition and what I'm working on now.</p>
+    <div class="highlights">
+      <div class="stat"><div class="big">Top Achiever</div><div class="lbl">2nd year BCom Economic Sciences with Informatics, 2025 · Faculty of Economic &amp; Management Sciences, NWU · 67.70% average</div></div>
+      <div class="stat"><div class="big">4</div><div class="lbl">Distinctions, including Decision Support Systems 1 (80%)</div></div>
+      <div class="stat"><div class="big">Databricks</div><div class="lbl">Data Engineer Associate certification in progress, expected December 2026</div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">University group projects I led, and one I built outside class.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="mark">84.3%</span>
+        <h3>Trip Analytics Data Warehouse</h3>
+        <p class="meta">University group project · Project Leader · 2026</p>
+        <ul>
+          <li>Led a six-person team to design and build an Oracle star schema: 1 fact table and 6 dimension tables from 7 source tables.</li>
+          <li>Case-study dataset of 50,000 trips and 25,055 reviews.</li>
+          <li>Wrote SQL queries that joined and summarised the data to analyse pricing, tips, driver ratings and service quality.</li>
+        </ul>
+        <div class="tags"><span class="tag">Oracle SQL</span><span class="tag">Star schema</span><span class="tag">Data warehousing</span></div>
+      </article>
+      <article class="card">
+        <span class="mark">81%</span>
+        <h3>Festival Database</h3>
+        <p class="meta">University group project · Group Leader · 2026</p>
+        <ul>
+          <li>Led a six-person team from requirements analysis and ER modelling to a working database.</li>
+          <li>18-table SQL Server database with indexes, views and queries.</li>
+        </ul>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">ER modelling</span></div>
+      </article>
+      <article class="card">
+        <h3>Nursing Home Management System</h3>
+        <p class="meta">University group project · Project Leader · 2025</p>
+        <ul>
+          <li>Windows Forms application on SQL Server for residents, staff, medication stock, orders and emergency alerts.</li>
+          <li>Role-based login, parameterised queries, and input validation including ID number checksums, duplicate and expiry-date checks.</li>
+          <li>Reports screen with charts, CSV export and printing.</li>
+        </ul>
+        <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">SQL Server</span></div>
+      </article>
+      <article class="card">
+        <h3>RSVP Website</h3>
+        <p class="meta">Personal project, built with my brother · 2026</p>
+        <ul>
+          <li>Built and launched a live RSVP site for a private event, used by real guests.</li>
+          <li>Connected to a Supabase (PostgreSQL) database through its REST API, with Row Level Security enabled.</li>
+          <li>Developed with Claude Code (AI-assisted development) and deployed on Netlify.</li>
+        </ul>
+        <div class="tags"><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Netlify</span><span class="tag">Claude Code</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">Tools I've used in the projects above.</p>
+    <div class="skills">
+      <div class="card"><h3>Data</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Joins &amp; aggregation</span><span class="tag">Views &amp; indexes</span><span class="tag">Star schema design</span><span class="tag">ER modelling</span><span class="tag">Normalisation</span><span class="tag">Data validation</span></div></div>
+      <div class="card"><h3>Databases</h3><div class="tags"><span class="tag">Microsoft SQL Server</span><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span></div></div>
+      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">C#</span><span class="tag">ASP.NET Web Forms</span><span class="tag">Windows Forms</span></div></div>
+      <div class="card"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">Netlify</span><span class="tag">Claude Code</span><span class="tag">Databricks (learning)</span></div></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Academic results</h2>
+    <p class="sub">BCom in Economic Sciences with Economics and Informatics, North-West University, 2024 – 2026. Final module marks from my NWU results.</p>
+
+    <div class="year"><h3>2026</h3><table>
+      <tr class="dist"><td>Decision Support Systems 1<span class="badge">Distinction</span></td><td class="m">80</td></tr>
+      <tr><td>Databases</td><td class="m">68</td></tr>
+      <tr><td>Advanced Databases</td><td class="m">68</td></tr>
+      <tr><td>Econometrics</td><td class="m">66</td></tr>
+      <tr><td>Understanding the World of Business Ethics</td><td class="m">66</td></tr>
+      <tr><td>Bank Risk Management</td><td class="m">65</td></tr>
+      <tr><td>Public Economics</td><td class="m">64</td></tr>
+      <tr><td>Decision Support Systems 2</td><td class="m">63</td></tr>
+      <tr><td>Financial Markets</td><td class="m">60</td></tr>
+    </table></div>
+
+    <div class="year"><h3>2025</h3><table>
+      <tr class="dist"><td>Apps and Advanced User Interface Programming<span class="badge">Distinction</span></td><td class="m">77</td></tr>
+      <tr class="dist"><td>Introduction to Risk Management<span class="badge">Distinction</span></td><td class="m">77</td></tr>
+      <tr><td>Information Security</td><td class="m">72</td></tr>
+      <tr><td>Micro-Economics</td><td class="m">71</td></tr>
+      <tr><td>Understanding the World of Economic and Management Sciences</td><td class="m">69</td></tr>
+      <tr><td>Investment Management</td><td class="m">67</td></tr>
+      <tr><td>Systems Analysis and Design 1</td><td class="m">65</td></tr>
+      <tr><td>Macro-Economics</td><td class="m">65</td></tr>
+      <tr><td>Brand Management</td><td class="m">60</td></tr>
+      <tr><td>Systems Analysis and Design 2</td><td class="m">50</td></tr>
+    </table></div>
+
+    <div class="year"><h3>2024</h3><table>
+      <tr class="dist"><td>Introduction to Micro-Economics<span class="badge">Distinction</span></td><td class="m">76</td></tr>
+      <tr><td>Academic Literacy Development</td><td class="m">73</td></tr>
+      <tr><td>Advanced Mathematical Techniques</td><td class="m">72</td></tr>
+      <tr><td>Introductory Statistics</td><td class="m">72</td></tr>
+      <tr><td>Introduction to Macro-Economics</td><td class="m">71</td></tr>
+      <tr><td>Financial Accounting</td><td class="m">66</td></tr>
+      <tr><td>Introduction to Business Management</td><td class="m">66</td></tr>
+      <tr><td>Introduction to Computing and Programming</td><td class="m">65</td></tr>
+      <tr><td>General Management</td><td class="m">63</td></tr>
+      <tr><td>Financial Accounting: Elementary Financial Reporting</td><td class="m">51</td></tr>
+      <tr><td>User Interface Programming 1</td><td class="m">51</td></tr>
+    </table></div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="color:var(--text)">Get in touch</h2>
+    <p>Looking for a graduate role in data or software development from January 2027, in Pretoria, Centurion or Johannesburg.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:armand.lourens7@gmail.com">armand.lourens7@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/armand-lourens-7862713a4/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/armandlourens" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2026 Armand Lourens · Pretoria, South Africa</p>
+  </div>
+</footer>
+
+</body>
+</html>
