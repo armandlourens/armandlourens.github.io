@@ -4,260 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armand Lourens</title>
-<meta name="description" content="Armand Lourens: BCom Economics & Informatics graduate from North-West University. Data engineering, SQL, Python and C#. Based in Pretoria.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%232ecc71'%3EAL%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Armand Lourens, BCom Economics and Informatics graduate from North-West University. Data engineering, SQL, Python and C#. Based in Pretoria.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%2346b07e'%3EAL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d0d0d; --surface:#151515; --surface-2:#1c1c1c; --line:#2a2a2a;
-  --text:#f2f2f2; --muted:#a3a3a3; --faint:#737373;
-  --accent:#2ecc71; --accent-soft:rgba(46,204,113,.12);
+  --black:#000000;
+  --panel:#0b120f;
+  --line:#1e2a24;
+  --text:#ecefec;
+  --muted:#98a39d;
+  --green:#46b07e;
+  --green-deep:#123d2c;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+body{margin:0;background:var(--black);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#7fd0a8}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.logo{font-weight:700;color:var(--text);letter-spacing:.5px}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--muted);font-size:14px;font-weight:500}
-nav ul a:hover{color:var(--text);text-decoration:none}
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.top .name{font-family:var(--serif);font-size:21px;white-space:nowrap;color:var(--text);text-decoration:none}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:26px}
+.top nav a:hover{color:var(--text)}
 
 /* hero */
-.hero{padding:72px 0 56px;display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:center}
-.hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--accent)}
-.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;letter-spacing:.5px;margin:0 0 10px}
-h1{font-size:44px;line-height:1.1;margin:0 0 12px;font-weight:700;letter-spacing:-.5px}
-.lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:560px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
-.btn:hover{text-decoration:none;border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b0b0b}
-.btn.primary:hover{filter:brightness(1.08)}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center;padding:88px 0 80px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:72px;line-height:1.02;letter-spacing:-1.5px;margin:0 0 28px}
+.hero .lead{font-size:19px;line-height:1.6;color:#cfd6d1;max-width:34em;margin:0 0 36px}
+.hero figure{margin:0}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:4px;filter:saturate(.92)}
+.hero figcaption{font-size:13.5px;color:var(--muted);margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--text);border-radius:3px;background:transparent}
+.btn:hover{border-color:var(--green);color:var(--text)}
+.btn.solid{background:var(--green);border-color:var(--green);color:#03140c}
+.btn.solid:hover{background:#56c08d;color:#03140c}
 
-/* sections */
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 8px;font-weight:700}
-.sub{color:var(--muted);margin:0 0 28px}
-.about p{color:#d4d4d4;max-width:720px;margin:0 0 14px}
+/* sections: heading column + content column */
+.sec{display:grid;grid-template-columns:220px 1fr;gap:48px;padding:64px 0;border-top:1px solid var(--line)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.3px}
+.sec .body > p{margin:0 0 16px;max-width:40em;color:#d6dcd8}
+.sec .body > p:last-child{margin-bottom:0}
 
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card h3{margin:0 0 4px;font-size:17px}
-.meta{font-size:13px;color:var(--faint);margin:0 0 12px}
-.card ul{margin:0;padding-left:18px;color:#d4d4d4;font-size:14.5px}
-.card li{margin-bottom:6px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
-.mark{float:right;font-weight:700;color:var(--accent);font-size:14px}
+.sec.wide{grid-template-columns:1fr;gap:28px}
+/* highlights: three columns divided by rules */
+.hl{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-top:2px solid var(--green)}
+.hl > div{padding:22px 24px 4px 0}
+.hl > div + div{padding-left:24px;border-left:1px solid var(--line)}
+.hl h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 10px;line-height:1.2}
+.hl p{margin:0;color:var(--muted);font-size:14.5px}
+.hl ul{list-style:none;margin:0;padding:0;font-size:14.5px}
+.hl li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);color:#d6dcd8}
+.hl li:last-child{border-bottom:0}
+.hl li span{color:var(--green);font-variant-numeric:tabular-nums}
+.hl .now{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+.hl .cert{font-family:var(--serif);font-size:22px;line-height:1.25;color:var(--text);margin:0}
 
-/* highlights */
-.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
-.stat .big{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1}
-.stat .lbl{color:var(--muted);font-size:14px;margin-top:6px}
+/* projects as a list */
+.proj{padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.proj h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:0;line-height:1.25}
+.proj .score{font-family:var(--serif);font-size:22px;color:var(--green);white-space:nowrap}
+.proj .role{color:var(--muted);font-size:14.5px;margin:4px 0 14px}
+.proj ul{margin:0;padding-left:18px;color:#d6dcd8;max-width:42em}
+.proj li{margin-bottom:6px}
+.proj li::marker{color:var(--green)}
+.proj .stack{font-size:14px;color:var(--muted);margin:14px 0 0}
+.proj .stack b{font-weight:500;color:#c2cbc5}
+.proj .btn{margin-top:18px}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.skills h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);margin:0 0 10px}
+/* skills as definition rows */
+dl.skills{margin:0}
+dl.skills div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.skills div:first-child{padding-top:0}
+dl.skills div:last-child{border-bottom:0}
+dl.skills dt{color:var(--muted);font-size:15px}
+dl.skills dd{margin:0;color:#d6dcd8}
 
-/* results table */
-.year{margin-bottom:26px}
-.year h3{font-size:15px;margin:0 0 8px;color:var(--muted);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-td{padding:8px 10px;border-bottom:1px solid var(--line)}
-td.m{text-align:right;width:70px;font-weight:600;font-variant-numeric:tabular-nums}
-tr.dist td.m{color:var(--accent)}
-.badge{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+/* documents */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.doc{background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:6px}
+.doc h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:0}
+.doc p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.doc .btn{align-self:flex-start;margin-top:auto}
 
-footer{border-top:1px solid var(--line);padding:40px 0 60px;text-align:center;color:var(--faint);font-size:14px}
-.contact{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
+/* contact */
+.contact{background:var(--green-deep);margin-top:24px}
+.contact .wrap{padding-top:72px;padding-bottom:72px}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}
+.contact p{color:#cfe2d7;max-width:36em;margin:0 0 28px}
+.contact .btn{border-color:#2d6b51}
+.contact .btn.solid{background:#ecefec;border-color:#ecefec;color:#08241a}
+.contact .btn.solid:hover{background:#fff}
+footer{color:var(--muted);font-size:13.5px}
+footer .wrap{padding-top:24px;padding-bottom:40px}
 
-@media (max-width:760px){
-  nav ul{gap:14px}
-  nav ul li.hide-sm{display:none}
-  .hero{grid-template-columns:1fr;text-align:center;padding:48px 0 40px;gap:24px}
-  .hero img{margin:0 auto;width:150px;height:150px}
-  .lead{margin-left:auto;margin-right:auto}
-  .btns{justify-content:center}
-  h1{font-size:34px}
-  .grid,.skills{grid-template-columns:1fr}
-  .highlights{grid-template-columns:1fr}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:48px 0 56px}
+  .hero figure{order:-1;max-width:200px}
+  .hero figcaption{display:none}
+  .hero h1{font-size:52px}
+  .sec{grid-template-columns:1fr;gap:20px;padding:48px 0}
+  .hl{grid-template-columns:1fr}
+  .hl > div,.hl > div + div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .hl > div:last-child{border-bottom:0}
+  .docs{grid-template-columns:1fr}
+  dl.skills div{grid-template-columns:1fr;gap:2px}
+  .top nav a{margin-left:14px;font-size:14px}
+  .top .name{font-size:18px}
+  .top nav a.opt{display:none}
+  .contact h2{font-size:34px}
 }
+@media (max-width:420px){ .hero h1{font-size:44px} }
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#top">A<span>L</span></a>
-    <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li class="hide-sm"><a href="#skills">Skills</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a class="name" href="#">Armand Lourens</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a href="#documents">Documents</a>
+      <a class="opt" href="#contact">Contact</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main id="top" class="wrap">
+<main class="wrap">
 
-  <header class="hero">
-    <img src="photo.jpg" alt="Armand Lourens">
+  <section class="hero">
     <div>
-      <p class="eyebrow">// graduate · data engineering</p>
       <h1>Armand Lourens</h1>
-      <p class="lead">BCom Economics &amp; Informatics graduate from North-West University. I build and query databases with SQL, Python and C#, and I'm working towards my Databricks certification.</p>
-      <div class="btns">
-        <a class="btn primary" href="Armand_Lourens_CV.pdf" download>Download CV</a>
+      <p class="lead">BCom Economics and Informatics graduate from North-West University. I design and query databases with SQL, Python and C#, and I'm looking for a graduate role in data engineering from January 2027.</p>
+      <div class="actions">
+        <a class="btn solid" href="Armand_Lourens_CV.pdf" download>Download CV</a>
         <a class="btn" href="https://www.linkedin.com/in/armand-lourens-7862713a4/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="mailto:armand.lourens7@gmail.com">Email me</a>
       </div>
     </div>
-  </header>
-
-  <section class="about" id="about">
-    <h2>About</h2>
-    <p>I completed my BCom in Economic Sciences with Economics and Informatics at North-West University in November 2026. Most of my strongest work at university was in databases: I led the teams that designed an Oracle data warehouse and an 18-table SQL Server database, and built a C# application on SQL Server.</p>
-    <p>Studying economics and IT together means I think about what the data is for, not only how to move it. I'm based in Pretoria and looking for a graduate role in data engineering, data analysis or software development, starting January 2027.</p>
+    <figure>
+      <img src="portrait.jpg" alt="Portrait of Armand Lourens" width="600" height="800">
+      <figcaption>Pretoria, South Africa</figcaption>
+    </figure>
   </section>
 
-  <section id="highlights">
-    <h2>Highlights</h2>
-    <p class="sub">Recognition and what I'm working on now.</p>
-    <div class="highlights">
-      <div class="stat"><div class="big">Top Achiever</div><div class="lbl">2nd year BCom Economic Sciences with Informatics, 2025 · Faculty of Economic &amp; Management Sciences, NWU · 67.70% average</div></div>
-      <div class="stat"><div class="big">4</div><div class="lbl">Distinctions, including Decision Support Systems 1 (80%)</div></div>
-      <div class="stat"><div class="big">Databricks</div><div class="lbl">Data Engineer Associate certification in progress, expected December 2026</div></div>
+  <section class="sec" id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p>I completed my BCom in Economic Sciences with Economics and Informatics at North-West University in November 2026. Most of my strongest work at university was in databases: I led the teams that designed an Oracle data warehouse and an 18-table SQL Server database, and built a C# application on SQL Server.</p>
+      <p>Studying economics and IT together means I think about what the data is for, not only how to move it. I'm open to graduate roles in data engineering, data analysis and software development in Pretoria, Centurion and Johannesburg.</p>
     </div>
   </section>
 
-  <section id="projects">
+  <section class="sec wide" id="highlights">
+    <h2>Highlights</h2>
+    <div class="body">
+      <div class="hl">
+        <div>
+          <h3>Top Achiever</h3>
+          <p>2nd year BCom Economic Sciences with Informatics, 2025. Awarded by the Faculty of Economic and Management Sciences, NWU, for an average of 67.70%.</p>
+        </div>
+        <div>
+          <h3>Distinctions</h3>
+          <ul>
+            <li>Decision Support Systems 1 <span>80%</span></li>
+            <li>Apps and Advanced UI Programming <span>77%</span></li>
+            <li>Introduction to Risk Management <span>77%</span></li>
+            <li>Introduction to Micro-Economics <span>76%</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="now">Currently busy with</p>
+          <p class="cert">Databricks Certified Data Engineer Associate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
     <h2>Projects</h2>
-    <p class="sub">University group projects I led, and one I built outside class.</p>
-    <div class="grid">
-      <article class="card">
-        <span class="mark">84.3%</span>
-        <h3>Trip Analytics Data Warehouse</h3>
-        <p class="meta">University group project · Project Leader · 2026</p>
+    <div class="body">
+      <article class="proj">
+        <div class="proj-head"><h3>Trip Analytics Data Warehouse</h3><span class="score">84.3%</span></div>
+        <p class="role">University group project, Project Leader, 2026</p>
         <ul>
-          <li>Led a six-person team to design and build an Oracle star schema: 1 fact table and 6 dimension tables from 7 source tables.</li>
-          <li>Case-study dataset of 50,000 trips and 25,055 reviews.</li>
+          <li>Led a six-person team to design and build an Oracle star schema with 1 fact table and 6 dimension tables, loaded from 7 source tables.</li>
+          <li>Worked with a case-study dataset of 50,000 trips and 25,055 reviews.</li>
           <li>Wrote SQL queries that joined and summarised the data to analyse pricing, tips, driver ratings and service quality.</li>
         </ul>
-        <div class="tags"><span class="tag">Oracle SQL</span><span class="tag">Star schema</span><span class="tag">Data warehousing</span></div>
+        <p class="stack"><b>Built with</b> Oracle SQL, star schema design, data warehousing</p>
       </article>
-      <article class="card">
-        <span class="mark">81%</span>
-        <h3>Festival Database</h3>
-        <p class="meta">University group project · Group Leader · 2026</p>
+      <article class="proj">
+        <div class="proj-head"><h3>Festival Database</h3><span class="score">81%</span></div>
+        <p class="role">University group project, Group Leader, 2026</p>
         <ul>
-          <li>Led a six-person team from requirements analysis and ER modelling to a working database.</li>
-          <li>18-table SQL Server database with indexes, views and queries.</li>
+          <li>Led a six-person team from requirements analysis and ER modelling through to a working database.</li>
+          <li>Delivered an 18-table SQL Server database with indexes, views and queries.</li>
         </ul>
-        <div class="tags"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">ER modelling</span></div>
+        <p class="stack"><b>Built with</b> Microsoft SQL Server, T-SQL, ER modelling</p>
       </article>
-      <article class="card">
-        <h3>Nursing Home Management System</h3>
-        <p class="meta">University group project · Project Leader · 2025</p>
+      <article class="proj">
+        <div class="proj-head"><h3>Nursing Home Management System</h3></div>
+        <p class="role">University group project, Project Leader, 2025</p>
         <ul>
           <li>Windows Forms application on SQL Server for residents, staff, medication stock, orders and emergency alerts.</li>
-          <li>Role-based login, parameterised queries, and input validation including ID number checksums, duplicate and expiry-date checks.</li>
+          <li>Role-based login, parameterised queries, and input validation including ID number checksums, duplicate checks and expiry-date checks.</li>
           <li>Reports screen with charts, CSV export and printing.</li>
         </ul>
-        <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">SQL Server</span></div>
+        <p class="stack"><b>Built with</b> C#, .NET Windows Forms, SQL Server</p>
       </article>
-      <article class="card">
-        <h3>RSVP Website</h3>
-        <p class="meta">Personal project, built with my brother · 2026</p>
+      <article class="proj">
+        <div class="proj-head"><h3>RSVP Website</h3></div>
+        <p class="role">Personal project, built with my brother, 2026</p>
         <ul>
           <li>Built and launched a live RSVP site for a private event, used by real guests.</li>
           <li>Connected to a Supabase (PostgreSQL) database through its REST API, with Row Level Security enabled.</li>
-          <li>Developed with Claude Code (AI-assisted development) and deployed on Netlify.</li>
+          <li>Developed with Claude Code and deployed on Netlify.</li>
         </ul>
-        <div class="tags"><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Netlify</span><span class="tag">Claude Code</span></div>
+        <p class="stack"><b>Built with</b> Supabase, PostgreSQL, Netlify, Claude Code</p>
+        <a class="btn" href="https://storied-melba-367c43.netlify.app/" target="_blank" rel="noopener">View the live site</a>
       </article>
     </div>
   </section>
 
-  <section id="skills">
+  <section class="sec" id="skills">
     <h2>Skills</h2>
-    <p class="sub">Tools I've used in the projects above.</p>
-    <div class="skills">
-      <div class="card"><h3>Data</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Joins &amp; aggregation</span><span class="tag">Views &amp; indexes</span><span class="tag">Star schema design</span><span class="tag">ER modelling</span><span class="tag">Normalisation</span><span class="tag">Data validation</span></div></div>
-      <div class="card"><h3>Databases</h3><div class="tags"><span class="tag">Microsoft SQL Server</span><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span></div></div>
-      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">C#</span><span class="tag">ASP.NET Web Forms</span><span class="tag">Windows Forms</span></div></div>
-      <div class="card"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">Netlify</span><span class="tag">Claude Code</span><span class="tag">Databricks (learning)</span></div></div>
+    <div class="body">
+      <dl class="skills">
+        <div><dt>Data</dt><dd>SQL joins and aggregation, views and indexes, star schema design, ER modelling, normalisation, data validation</dd></div>
+        <div><dt>Databases</dt><dd>Microsoft SQL Server, Oracle, PostgreSQL, Supabase</dd></div>
+        <div><dt>Programming</dt><dd>Python with Pandas and Matplotlib, C#, ASP.NET Web Forms, Windows Forms</dd></div>
+        <div><dt>Tools</dt><dd>Git, Netlify, Claude Code, Databricks (in progress)</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="results">
-    <h2>Academic results</h2>
-    <p class="sub">BCom in Economic Sciences with Economics and Informatics, North-West University, 2024 – 2026. Final module marks from my NWU results.</p>
-
-    <div class="year"><h3>2026</h3><table>
-      <tr class="dist"><td>Decision Support Systems 1<span class="badge">Distinction</span></td><td class="m">80</td></tr>
-      <tr><td>Databases</td><td class="m">68</td></tr>
-      <tr><td>Advanced Databases</td><td class="m">68</td></tr>
-      <tr><td>Econometrics</td><td class="m">66</td></tr>
-      <tr><td>Understanding the World of Business Ethics</td><td class="m">66</td></tr>
-      <tr><td>Bank Risk Management</td><td class="m">65</td></tr>
-      <tr><td>Public Economics</td><td class="m">64</td></tr>
-      <tr><td>Decision Support Systems 2</td><td class="m">63</td></tr>
-      <tr><td>Financial Markets</td><td class="m">60</td></tr>
-    </table></div>
-
-    <div class="year"><h3>2025</h3><table>
-      <tr class="dist"><td>Apps and Advanced User Interface Programming<span class="badge">Distinction</span></td><td class="m">77</td></tr>
-      <tr class="dist"><td>Introduction to Risk Management<span class="badge">Distinction</span></td><td class="m">77</td></tr>
-      <tr><td>Information Security</td><td class="m">72</td></tr>
-      <tr><td>Micro-Economics</td><td class="m">71</td></tr>
-      <tr><td>Understanding the World of Economic and Management Sciences</td><td class="m">69</td></tr>
-      <tr><td>Investment Management</td><td class="m">67</td></tr>
-      <tr><td>Systems Analysis and Design 1</td><td class="m">65</td></tr>
-      <tr><td>Macro-Economics</td><td class="m">65</td></tr>
-      <tr><td>Brand Management</td><td class="m">60</td></tr>
-      <tr><td>Systems Analysis and Design 2</td><td class="m">50</td></tr>
-    </table></div>
-
-    <div class="year"><h3>2024</h3><table>
-      <tr class="dist"><td>Introduction to Micro-Economics<span class="badge">Distinction</span></td><td class="m">76</td></tr>
-      <tr><td>Academic Literacy Development</td><td class="m">73</td></tr>
-      <tr><td>Advanced Mathematical Techniques</td><td class="m">72</td></tr>
-      <tr><td>Introductory Statistics</td><td class="m">72</td></tr>
-      <tr><td>Introduction to Macro-Economics</td><td class="m">71</td></tr>
-      <tr><td>Financial Accounting</td><td class="m">66</td></tr>
-      <tr><td>Introduction to Business Management</td><td class="m">66</td></tr>
-      <tr><td>Introduction to Computing and Programming</td><td class="m">65</td></tr>
-      <tr><td>General Management</td><td class="m">63</td></tr>
-      <tr><td>Financial Accounting: Elementary Financial Reporting</td><td class="m">51</td></tr>
-      <tr><td>User Interface Programming 1</td><td class="m">51</td></tr>
-    </table></div>
+  <section class="sec" id="documents">
+    <h2>Documents</h2>
+    <div class="body">
+      <p>BCom in Economic Sciences with Economics and Informatics, North-West University, 2024 to 2026. All 30 modules passed, with four distinctions.</p>
+      <div class="docs">
+        <div class="doc">
+          <h3>Academic results</h3>
+          <p>Official NWU results for all modules, 2024 to 2026.</p>
+          <a class="btn" href="NWU_Academic_Results_Armand_Lourens.pdf" download>Download results (PDF)</a>
+        </div>
+        <div class="doc">
+          <h3>Top Achiever certificate</h3>
+          <p>Certificate of Recognition from the NWU Faculty of Economic and Management Sciences, 2025.</p>
+          <a class="btn" href="NWU_Top_Achiever_Certificate_Armand_Lourens.pdf" download>Download certificate (PDF)</a>
+        </div>
+      </div>
+    </div>
   </section>
 
 </main>
 
-<footer id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
-    <h2 style="color:var(--text)">Get in touch</h2>
-    <p>Looking for a graduate role in data or software development from January 2027, in Pretoria, Centurion or Johannesburg.</p>
-    <div class="contact">
-      <a class="btn primary" href="mailto:armand.lourens7@gmail.com">armand.lourens7@gmail.com</a>
+    <h2>Let's talk</h2>
+    <p>I'm available from January 2027 for graduate roles in data engineering, data analysis or software development.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:armand.lourens7@gmail.com">armand.lourens7@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/armand-lourens-7862713a4/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/armandlourens" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p>© 2026 Armand Lourens · Pretoria, South Africa</p>
   </div>
-</footer>
+</section>
+<footer><div class="wrap">© 2026 Armand Lourens</div></footer>
 
 </body>
 </html>
